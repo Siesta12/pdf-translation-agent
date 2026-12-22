@@ -1,0 +1,18 @@
+# Python 环境与缓存
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 本地运行时数据、测试论文和临时文件
+data/
+paper/
+*.tmp
+
+# PyInstaller 构建产物
+build/
+dist/
+*.spec
+
+# IDE
+.idea/

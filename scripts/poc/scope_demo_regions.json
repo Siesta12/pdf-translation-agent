@@ -1,0 +1,7 @@
+[
+  {"page": 3, "kind": "figure", "rect": [50, 78, 560, 268]},
+  {"page": 6, "kind": "algorithm", "rect": [50, 80, 300, 510]},
+  {"page": 8, "kind": "table", "rect": [90, 112, 580, 365]},
+  {"page": 8, "kind": "figure", "rect": [315, 370, 560, 492]},
+  {"page": 11, "kind": "references", "rect": [50, 188, 560, 745]}
+]

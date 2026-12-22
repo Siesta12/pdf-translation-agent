@@ -1,0 +1,18 @@
+[project]
+name = "pdf-translator"
+version = "0.1.0"
+description = "本地学术 PDF 双语翻译工具"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pdf2zh-next==2.10.2",
+    "pymupdf==1.28.2",
+    "pymupdf-layout==1.28.2",
+    "pypdf>=7.4.2",
+    "pyside6>=6.12.1",
+]
+
+[dependency-groups]
+dev = [
+    "pyinstaller>=6.22.3",
+    "pypdfium2>=5.16.0",
+]

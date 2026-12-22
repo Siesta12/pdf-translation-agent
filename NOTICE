@@ -1,0 +1,45 @@
+PDFTranslationAgent 第三方组件说明
+最后核对日期：2026-12-22
+
+本应用以 GNU Affero General Public License v3.0（AGPL-3.0）发布，许可证全文见 LICENSE。
+本仓库中的项目源码即本应用的对应源码。
+
+一、随应用使用的 Python 依赖
+
+| 组件 | 版本 | 许可证 | 项目地址 |
+| --- | --- | --- | --- |
+| pdf2zh-next | 2.10.2 | AGPL-3.0 | https://github.com/PDFMathTranslate-next/PDFMathTranslate-next |
+| BabelDOC | 0.7.1 | AGPL-3.0 | https://github.com/funstory-ai/BabelDOC |
+| PyMuPDF | 1.28.2 | AGPL-3.0 或 Artifex 商业许可 | https://github.com/pymupdf/PyMuPDF |
+| PyMuPDF Layout | 1.28.2 | AGPL-3.0 或 Artifex 商业许可 | https://github.com/ArtifexSoftware/pymupdf_layout |
+| pypdf | 7.4.2 | BSD-3-Clause | https://github.com/py-pdf/pypdf |
+| PySide6 / shiboken6 | 6.12.1 | LGPL-3.0-only 或 GPL-2.0-only 或 GPL-3.0-only；本项目按 LGPL-3.0 使用 | https://pyside.org |
+
+PySide6 的 LGPL-3.0 许可证文本见 LICENSES/LGPL-3.0.txt；pypdf 的 BSD-3-Clause 许可证文本见 LICENSES/BSD-3-Clause-pypdf.txt。
+完整 Python 依赖树和锁定版本见 backend/uv.lock；其许可证以各发行包自带元数据和许可证文件为准。
+
+版权归属：PyMuPDF 和 PyMuPDF Layout 为 Artifex Software, Inc. 的版权；PySide6 和 shiboken6 为 The Qt Company Ltd. 及其贡献者的版权；pypdf 为 pypdf 贡献者的版权；pdf2zh-next 和 BabelDOC 为各自项目贡献者的版权。各项目的完整版权声明以对应上游仓库和发行包中的 LICENSE/COPYING 文件为准。
+
+二、引擎运行时下载的资源
+
+BabelDOC 首次运行时会从以下仓库下载字体和版式模型到用户缓存目录，不随本仓库或 exe 打包：
+
+- BabelDOC-Assets：https://github.com/funstory-ai/BabelDOC-Assets
+  其 README 列出的字体及许可包括：Go Noto Universal（The Unlicense）、Pal3love/Source-Han-TrueType（OFL-1.1）、lxgw/LxgwWenkaiGB（OFL-1.1）、lxgw/LxgwWenkaiTC（OFL-1.1）、fontworks-fonts/Klee（OFL-1.1）、fonts-archive/MaruBuri（按其仓库许可）、Noto Serif/Noto Sans（OFL-1.1）。
+- 版式模型 DocLayout-YOLO（doclayout_yolo_docstructbench_imgsz1024.onnx）：https://github.com/opendatalab/DocLayout-YOLO ，AGPL-3.0。
+
+截至上述日期，BabelDOC-Assets 仓库本身没有单独的许可证文件；字体和模型沿用各自上游项目的许可证。若分发离线资源包，需要同时遵守这些上游许可证。
+
+三、界面字体
+
+Maple Mono NF CN（Regular、Bold，Version 7.900，随应用打包）：SIL Open Font License 1.1。
+版权：Copyright 2022 The Maple Mono Project Authors（https://github.com/subframe7536/maple-font）。
+许可证全文见 LICENSES/OFL-1.1-MapleMono.txt。字体随应用打包分发，未修改字体文件本身。
+
+四、构建工具
+
+PyInstaller 6.22.3（https://pyinstaller.org）以 GPL-2.0-or-later 及允许分发打包产物的特别例外提供，仅作为构建工具使用。
+
+五、修改说明
+
+本项目没有修改上述上游 Python 库；对旋转页的归一化、区块识别、翻译范围后处理和拼版均由本项目自己的代码在调用上游库前后完成。
